@@ -33,7 +33,7 @@ Run IDs are the local start time plus UTC offset in `TZ`, for example `2026-09-0
 
 - Podman 5.x. Verify with `podman --version`.
 - On macOS, a running Podman machine: `podman machine start`.
-- Network access to Lunar Beacon, the LLM host at `http://llm-host.example:11434`.
+- Network access to your OpenAI-compatible model server, for example `http://llm-host.example:11434`.
 - Optional: outbound HTTPS to `api.firecrawl.dev` and a `FIRECRAWL_API_KEY`, to summarize from linked pages.
 - Optional: outbound HTTPS to `api.apify.com` and an `APIFY_TOKEN` (Apify personal API token), to read Reddit post links (`reddit.com/.../comments/<id>` and `redd.it/<id>`) through the `automation-lab/reddit-scraper` actor, at roughly 1¢ per post on Apify's free monthly credit. Reddit blocks Firecrawl and anonymous requests, so no Reddit link is ever sent to Firecrawl; Reddit links that are not posts are recorded as `fetch_failed`.
 - A host data directory for the output. It must be an absolute path.
@@ -189,8 +189,8 @@ Create an executable wrapper, for example `$HOME/bin/hn-brief-generate.sh`. Repl
 set -euo pipefail
 export PATH="/opt/podman/bin:/opt/homebrew/bin:/usr/bin:/bin"
 export HN_BRIEF_DATA_DIR="/Users/you/hn-brief-data"
-cd /Users/you/dev/src/mkai/hn-brief
-exec podman compose --project-directory /Users/you/dev/src/mkai/hn-brief run --rm hn-brief generate
+cd /Users/you/src/hn-brief
+exec podman compose --project-directory /Users/you/src/hn-brief run --rm hn-brief generate
 ```
 
 Make it executable with `chmod +x "$HOME/bin/hn-brief-generate.sh"`.
@@ -235,4 +235,4 @@ Unload with `launchctl bootout "gui/$(id -u)/com.hn-brief.pipeline"`.
 
 ## 9. Security
 
-Lunar Beacon serves the LLM without authentication. Keep it on a trusted LAN or VPN only, or put authentication and a firewall rule in front of it before exposing it beyond that network. Do not commit `.env.pipeline`.
+If your model server accepts requests without authentication, keep it on a trusted LAN or VPN only, or put authentication and a firewall rule in front of it before exposing it beyond that network. Do not commit `.env.pipeline`.
